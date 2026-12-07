@@ -9,7 +9,9 @@
 --  ---------------------------------------------------------------------------
 --  Tentando skidar de novo, skid pro? Se quer ter algo seu,
 --  aprende a codar em vez de dar Ctrl+C + Ctrl+V no Hub dos outros
---  ---------------------------------------------------------------------------
+--  --------------------------------------------------------------------------
+
+-- https://discord.gg/Wd87zYNrdR
 
 local function SafeExecute(codeUrl)
     local downloadSuccess, code = pcall(function()
@@ -38,4 +40,4 @@ local function SafeExecute(codeUrl)
 end
 
 -- Executando com proteção anti-crash:
-SafeExecute("https://orrxl4-protector.com/api/raw?id=3reu21tu")
+SafeExecute("https://vault.pandauth.com/vss/5f1adad06390c7e9")
