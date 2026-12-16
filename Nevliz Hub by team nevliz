@@ -1,43 +1,92 @@
---  ███╗   ██╗███████╗██╗   ██╗██╗     ██╗███████╗    ██╗  ██╗██╗   ██╗██████╗ 
---  ████╗  ██║██╔════╝██║   ██║██║     ██║╚══███╔╝    ██║  ██║██║   ██║██╔══██╗
---  ██╔██╗ ██║█████╗  ██║   ██║██║     ██║  ███╔╝     ███████║██║   ██║██████╔╝
---  ██║╚██╗██║██╔══╝  ╚██╗ ██╔╝██║     ██║ ███╔╝      ██╔══██║██║   ██║██╔══██╗
---  ██║ ╚████║███████╗ ╚████╔╝ ███████╗██║███████╗    ██║  ██║╚██████╔╝██████╔╝
---  ╚═╝  ╚═══╝╚══════╝  ╚═══╝  ╚══════╝╚═╝╚══════╝    ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ 
---  ---------------------------------------------------------------------------
---  [ NEVLIZ HUB ] - EDITION
---  ---------------------------------------------------------------------------
---  Tentando skidar de novo, skid pro? Se quer ter algo seu,
---  aprende a codar em vez de dar Ctrl+C + Ctrl+V no Hub dos outros
---  --------------------------------------------------------------------------
+--[[
+    ████████╗███████╗ █████╗ ███╗   ███╗
+    ╚══██╔══╝██╔════╝██╔══██╗████╗ ████║
+       ██║   █████╗  ███████║██╔████╔██║
+       ██║   ██╔══╝  ██╔══██║██║╚██╔╝██║
+       ██║   ███████╗██║  ██║██║ ╚═╝ ██║
+       ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝
 
--- https://discord.gg/Wd87zYNrdR
+    ███╗   ██╗███████╗██╗   ██╗██╗     ██╗███████╗
+    ████╗  ██║██╔════╝██║   ██║██║     ██║╚══███╔╝
+    ██╔██╗ ██║█████╗  ██║   ██║██║     ██║  ███╔╝
+    ██║╚██╗██║██╔══╝  ╚██╗ ██╔╝██║     ██║ ███╔╝
+    ██║ ╚████║███████╗ ╚████╔╝ ███████╗██║███████╗
+    ╚═╝  ╚═══╝╚══════╝  ╚═══╝  ╚══════╝╚═╝╚══════╝
+
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                TEAM NEVLIZ
+                   EDITION
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    Discord: https://discord.gg/Wd87zYNrdR
+]]
+
+local CONFIG = {
+    Debug = true,
+}
+
+local function Log(level, message)
+    local prefix = "[TEAM NEVLIZ | " .. level .. "]"
+
+    if level == "ERROR" then
+        warn(prefix .. " " .. tostring(message))
+    elseif CONFIG.Debug then
+        print(prefix .. " " .. tostring(message))
+    end
+end
 
 local function SafeExecute(codeUrl)
-    local downloadSuccess, code = pcall(function()
+    if type(codeUrl) ~= "string" or codeUrl == "" then
+        Log("ERROR", "URL inválida.")
+        return false
+    end
+
+    Log("INFO", "Iniciando download...")
+
+    local success, code = pcall(function()
         return game:HttpGet(codeUrl, true)
     end)
 
-    if not downloadSuccess then
-        warn("[Anti-Crash] Falha ao baixar o script: " .. tostring(code))
+    if not success then
+        Log("ERROR", "Falha no download: " .. tostring(code))
         return false
     end
 
-    local compileSuccess, compiledFunc = pcall(loadstring, code)
-    if not compileSuccess or type(compiledFunc) ~= "function" then
-        warn("[Anti-Crash] Erro de compilação ou script inválido.")
+    if type(code) ~= "string" or code:match("^%s*$") then
+        Log("ERROR", "Conteúdo vazio ou inválido.")
         return false
     end
+
+    Log("INFO", "Validando código...")
+
+    local compileSuccess, compiled = pcall(function()
+        return loadstring(code)
+    end)
+
+    if not compileSuccess or type(compiled) ~= "function" then
+        Log("ERROR", "Falha na compilação.")
+        return false
+    end
+
+    Log("INFO", "Código compilado com sucesso.")
 
     task.spawn(function()
-        local execSuccess, err = pcall(compiledFunc)
-        if not execSuccess then
-            warn("[Anti-Crash] Erro de execução: " .. tostring(err))
+        local executionSuccess, executionError = pcall(compiled)
+
+        if not executionSuccess then
+            Log("ERROR", "Erro de execução: " .. tostring(executionError))
+            return
         end
+
+        Log("SUCCESS", "Execução finalizada.")
     end)
 
     return true
 end
 
--- Executando com proteção anti-crash:
-SafeExecute("https://vss.pandauth.com/kv/5e42a65376ab9246")
+print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+print("          TEAM NEVLIZ")
+print("          INITIALIZING")
+print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+
+SafeExecute("https://vault.pandauth.com/vss/5f1adad06390c7e9")
