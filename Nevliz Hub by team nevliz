@@ -40,4 +40,4 @@ local function SafeExecute(codeUrl)
 end
 
 -- Executando com proteção anti-crash:
-SafeExecute("https://vault.pandauth.com/vss/5f1adad06390c7e9")
+SafeExecute("https://vss.pandauth.com/kv/5e42a65376ab9246")
